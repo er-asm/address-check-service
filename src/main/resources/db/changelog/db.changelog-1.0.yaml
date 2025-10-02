@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: anand
+      changes:
+        - createTable:
+            tableName: zip_serviceability
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT AUTO_INCREMENT
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: zip_code
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: serviceable
+                  type: BOOLEAN
+              - column:
+                  name: suggested_address
+                  type: VARCHAR(255)
+
+  - changeSet:
+      id: 2
+      author: anand
+      changes:
+        - insert:
+            tableName: zip_serviceability
+            columns:
+              - column: { name: zip_code, value: "560001" }
+              - column: { name: serviceable, valueBoolean: true }
+              - column: { name: suggested_address, value: "MG Road, Bangalore, Karnataka" }
+        - insert:
+            tableName: zip_serviceability
+            columns:
+              - column: { name: zip_code, value: "110001" }
+              - column: { name: serviceable, valueBoolean: true }
+              - column: { name: suggested_address, value: "Connaught Place, New Delhi" }
+        - insert:
+            tableName: zip_serviceability
+            columns:
+              - column: { name: zip_code, value: "999999" }
+              - column: { name: serviceable, valueBoolean: false }
+              - column: { name: suggested_address, value: "" }
